@@ -1,0 +1,118 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Configure",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "${workspaceFolder}/.vscode/scripts/ensure-build-directory.cmd",
+        "${workspaceFolder}",
+        "${env:CMAKE_ROOT}/bin/cmake.exe"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "仅在 build 缓存缺失或目录移动后按需生成 build 目录"
+    },
+    {
+      "label": "Build",
+      "type": "process",
+      "command": "${env:CMAKE_ROOT}/bin/cmake.exe",
+      "args": [
+        "--build",
+        "--preset",
+        "build-debug"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "按 build-debug 预设编译当前 CMake 目标"
+    },
+    {
+      "label": "Rebuild All",
+      "type": "shell",
+      "dependsOn": ["Clean", "Build"],
+      "dependsOrder": "sequence",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Clean",
+      "type": "process",
+      "command": "${env:CMAKE_ROOT}/bin/cmake.exe",
+      "args": ["--build", "--preset", "build-debug", "--target", "clean"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "SysConfig",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/.vscode/scripts/open-sysconfig.ps1",
+        "-WorkspaceFolder",
+        "${workspaceFolder}"
+      ],
+      "group": "build",
+      "problemMatcher": [],
+      "detail": "SysConfig v1.27.1 加载 MSPM0 SDK 产品并打开根目录首个 .syscfg 文件"
+    },
+    {
+      "label": "Flash",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "${workspaceFolder}/.vscode/scripts/flash.cmd",
+        "${workspaceFolder}",
+        "C:/Program Files/SEGGER/JLink_V966/JLink.exe"
+      ],
+      "dependsOn": "Build",
+      "dependsOrder": "sequence",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "先执行 Build，再用 J-Link Commander 烧录 build/MSPM0.hex 并运行；连接失败时终端会打印排查清单"
+    },
+    {
+      "label": "Flash (Probe)",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "${workspaceFolder}/.vscode/scripts/flash.cmd",
+        "${workspaceFolder}",
+        "C:/Program Files/SEGGER/JLink_V966/JLink.exe",
+        "-Probe"
+      ],
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "只连接目标、不烧录：3 秒判断 SWD/DAP 是否连通"
+    },
+    {
+      "label": "Erase Chip",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "${workspaceFolder}/.vscode/scripts/flash.cmd",
+        "${workspaceFolder}",
+        "C:/Program Files/SEGGER/JLink_V966/JLink.exe",
+        "-Erase"
+      ],
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "只整片擦除、不烧录：用于清掉锁死 SWD 的旧固件"
+    }
+  ]
+}
