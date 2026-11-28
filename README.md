@@ -1,12 +1,6 @@
 # MSPM0G3507_TEMPLATE
 
-MSPM0G3507 空工程模板：ARM GCC + CMake + Ninja + TI DriverLib + 逐飞库（zf）+ J-Link 烧录。
-
-## 快速开始
-
-1. 复制整个目录并改名，例如 `MSPM0G3507_MYPROJECT`。
-2. 不要带上旧的 `build/`（复制后删掉即可，`Configure` 会重新生成）。
-3. 用 VS Code 打开新目录，运行任务：`Configure` → `Build` → `Flash`。
+基于MSPM0G3507 设计的TI杯24年H题
 
 ## 目录结构
 
