@@ -748,7 +748,7 @@ void motion_task_4(void)
         {
             // if(task_4_dist <= 0.15f * ARC_LENGTH) {control_trace(0, SPEED_LOW);}
             // else {control_trace(0, SPEED_MID);}
-            control_trace(0, SPEED_MID);
+            control_trace(0, SPEED_HIGH);
             if(detect)
             {
                 detect = 0;
@@ -786,7 +786,7 @@ void motion_task_4(void)
         {
             // if(task_4_dist <= TURN_LENGTH) {control_yaw(-108.0f, SPEED_MID);}
             // else {control_yaw(-108.0f, SPEED_LOW);}
-            control_yaw(108.0f, SPEED_MID);
+            control_yaw(-108.0f, SPEED_MID);
             if(detect)
             {
                 detect = 0; 
@@ -799,7 +799,7 @@ void motion_task_4(void)
         case TASK_4_TRACE_1:
         {
             if(task_4_dist <= 0.15f * ARC_LENGTH) {control_trace(0, SPEED_LOW);}
-            else {control_trace(0, SPEED_MID);}
+            else {control_trace(0, SPEED_HIGH);}
             if(detect)
             {
                 detect = 0;
@@ -878,4 +878,3 @@ motion_task_enum get_motion_task(void)
 {
     return cur_motion_task;
 }
-

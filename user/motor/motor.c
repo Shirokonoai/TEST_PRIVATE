@@ -11,7 +11,7 @@ void motor_init(void)
     gpio_init(MOTOR_R_IN_PIN1, GPO, GPIO_LOW, GPO_PUSH_PULL);
     gpio_init(MOTOR_R_IN_PIN2, GPO, GPIO_LOW, GPO_PUSH_PULL);
 
-    pwm_init(MOTOR_PWM_L_INIT, PWM_FREC, 0);
+    pwm_init(MOTOR_PWM_L_INIT, PWM_FREC, 0); 
     pwm_init(MOTOR_PWM_R_INIT, PWM_FREC, 0);
 
 }

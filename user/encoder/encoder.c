@@ -63,12 +63,12 @@ void pit_iqr_callback(uint32 event, void* ptr)
     lef_enc.speed = (float)lef_now / per_cricle_count * samp_s * CYCLES_CM; //左轮速度(cm/s)
     rig_enc.speed = (float)rig_now / per_cricle_count * samp_s * CYCLES_CM; //右轮速度(cm/s)
 
-    hwt101_poll(); //调用陀螺仪读取函数
-    graysensor_read(); //调用灰度传感器读取函数
-    key_scanner(); //调用按键扫描函数
-    motion_task_entry(); //调用运动任务函数
+    hwt101_poll();          //调用陀螺仪读取函数
+    graysensor_read();      //调用灰度传感器读取函数
+    key_scanner();          //调用按键扫描函数
+    motion_task_entry();    //调用运动任务函数
 
-    // motion_control(); //调用运动控制函数
+    // motion_control();    //调用运动控制函数
 }
 
 /* 初始化编码器 */

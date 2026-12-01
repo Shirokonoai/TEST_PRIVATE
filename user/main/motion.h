@@ -13,7 +13,7 @@
 
 #define TRACE_TARGET    0.0f        //轨迹目标值
 
-#define CAR_LENGTH  15.0f                 //车长
+#define CAR_LENGTH  10.0f                 //车长
 #define STRIGHT_LENGTH 100.0f             //直线长
 #define ARC_LENGTH (0.9 * PI * 20.0f)     //半圆弧长
 #define TURN_LENGTH (0.8 * 128.06248f)    //转向长度

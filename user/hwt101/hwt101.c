@@ -6,7 +6,7 @@ static fifo_struct uart_data_fifo;                           //fifo对象
 
 static uint8 uart_get_data[HWT101_FIFO_SIZE];                //串口数据缓冲区,实际为FIFO存储数据
 
-static float hwt101_offset = 0.0f;                            //陀螺仪偏移量
+static float hwt101_offset = 0.0f;                           //陀螺仪偏移量
 
 //串口接收回调函数
 void hwt101_rx_callback(uint32 event, void* ptr) 
